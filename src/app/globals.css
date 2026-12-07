@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-script: var(--font-vibes), cursive;
+  --font-body: var(--font-garamond), Georgia, serif;
+  --color-ink: #72614b;
+  --color-ink-soft: #8d7763;
+  --color-blue: #6e92ae;
+  --color-blue-deep: #567b98;
+  --color-name: #8aa6bb;
+  --color-cream: #f7f2e8;
+  --color-cream-deep: #efe4d2;
+  --color-sky: #7e9cb4;
+  --color-sage: #b7c9c0;
+  --color-gold: #b89a62;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f4f1ea;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: #d5e3ee;
+  color: #3e5870;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cover-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px rgba(79, 112, 144, 0.28);
+  }
+  50% {
+    box-shadow: 0 10px 32px rgba(79, 112, 144, 0.48);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes lid {
+  from {
+    transform: translateY(0) rotateX(0);
+  }
+  to {
+    transform: translateY(-18px) rotateX(-58deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(18px) rotate(12deg);
+  }
+}
+
+.reveal {
+  animation: rise 0.9s ease both;
+}
+
+.cover-in {
+  animation: cover-in 0.8s ease both;
+}
+
+.float-y {
+  animation: float-y 3.4s ease-in-out infinite;
+}
+
+.heart-glow {
+  animation: pulse-glow 2.6s ease-in-out infinite;
+}
+
+.eq-bar {
+  transform-origin: center bottom;
+  animation: bar 0.9s ease-in-out infinite;
+}
+
+.petal {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 70% 10% 70% 10%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 8px 2px 0 -2px rgba(255, 255, 255, 0.45);
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .cover-in,
+  .float-y,
+  .heart-glow,
+  .eq-bar,
+  .petal {
+    animation: none;
+  }
+}
